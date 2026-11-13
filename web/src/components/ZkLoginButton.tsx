@@ -1,12 +1,43 @@
-import React from 'react';
-import { Wallet, LogOut, Zap, AlertCircle, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { LogOut, Zap, AlertCircle, CheckCircle2, Copy, Droplets } from 'lucide-react';
 import { useZkLogin } from '../hooks/useZkLogin';
 
+const SUI_RPC = 'https://fullnode.testnet.sui.io:443';
+
+/** Polls the Sui testnet SUI balance (in SUI) for an address; null while unknown. */
+function useSuiBalance(address?: string) {
+  const [balance, setBalance] = useState<number | null>(null);
+  useEffect(() => {
+    if (!address) return;
+    let alive = true;
+    const load = async () => {
+      try {
+        const r = await fetch(SUI_RPC, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'suix_getBalance', params: [address, '0x2::sui::SUI'] }),
+        });
+        const j = await r.json();
+        if (alive && j?.result?.totalBalance != null) setBalance(Number(j.result.totalBalance) / 1e9);
+      } catch {
+        /* network hiccup: keep last value */
+      }
+    };
+    load();
+    const t = setInterval(load, 10000);
+    return () => { alive = false; clearInterval(t); };
+  }, [address]);
+  return balance;
+}
+
 export const ZkLoginButton: React.FC = () => {
-  const { state, login, loginDemo, logout, hasClientId } = useZkLogin();
+  const { state, login, loginDemo, logout } = useZkLogin();
+  const balance = useSuiBalance(state.status === 'ready' ? state.address : undefined);
+  const [copied, setCopied] = useState(false);
 
   if (state.status === 'ready') {
-    const short = `${state.address.slice(0, 6)}…${state.address.slice(-4)}`;
+    const addr = state.address;
+    const short = `${addr.slice(0, 6)}…${addr.slice(-4)}`;
     return (
       <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md border border-[#90EE90]/50 rounded-full px-3.5 py-1.5 shadow-lg">
         <span className="w-2 h-2 rounded-full bg-[#90EE90] animate-pulse" />
@@ -15,6 +46,29 @@ export const ZkLoginButton: React.FC = () => {
           <CheckCircle2 className="w-3 h-3" />
           <span>{state.isDemo ? 'Testnet Wallet' : 'zkLogin Active'}</span>
         </span>
+        <span className="text-xs font-mono text-white/80" title="Sui testnet balance">
+          {balance == null ? '…' : `${balance.toFixed(2)} SUI`}
+        </span>
+        <button
+          onClick={() => { navigator.clipboard?.writeText(addr); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+          className="text-white/60 hover:text-white cursor-pointer"
+          title="Copy address"
+          aria-label="Copy wallet address"
+        >
+          {copied ? <CheckCircle2 className="w-3.5 h-3.5 text-[#90EE90]" /> : <Copy className="w-3.5 h-3.5" />}
+        </button>
+        {balance === 0 && (
+          <a
+            href={`https://faucet.sui.io/?address=${state.address}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#89CFF0]/20 text-[#89CFF0] border border-[#89CFF0]/40 hover:bg-[#89CFF0]/30"
+            title="Get free test SUI from the official faucet"
+          >
+            <Droplets className="w-3 h-3" />
+            <span>Get test SUI</span>
+          </a>
+        )}
         <button
           onClick={logout}
           className="text-[11px] text-white/60 hover:text-white transition-colors ml-1 flex items-center gap-1 hover:underline cursor-pointer"
