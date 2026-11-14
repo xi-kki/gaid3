@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
         <div className="absolute inset-0 flex items-start justify-center pt-[2vh] md:pt-[3vh]">
           <div className="relative leading-[0.85] tracking-tight select-none">
             {/* Layer 0 (back) - #89CFF0 */}
-            <h1
+            <div aria-hidden="true"
               className="absolute inset-0 font-bamboly uppercase select-none pointer-events-none"
               style={{
                 color: '#89CFF0',
@@ -87,10 +87,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
               }}
             >
               GAID3
-            </h1>
+            </div>
 
             {/* Layer 1 - #EC612C */}
-            <h1
+            <div aria-hidden="true"
               className="absolute inset-0 font-bamboly uppercase select-none pointer-events-none"
               style={{
                 color: '#EC612C',
@@ -99,10 +99,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
               }}
             >
               GAID3
-            </h1>
+            </div>
 
             {/* Layer 2 - #90EE90 */}
-            <h1
+            <div aria-hidden="true"
               className="absolute inset-0 font-bamboly uppercase select-none pointer-events-none"
               style={{
                 color: '#90EE90',
@@ -111,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
               }}
             >
               GAID3
-            </h1>
+            </div>
 
             {/* Layer 3 (front) - #FFFFFF */}
             <h1
@@ -129,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
 
         {/* Side word columns */}
         <div
-          className="absolute inset-0 flex items-end justify-between px-[3vw] md:px-[6vw] pointer-events-none"
+          className="absolute inset-0 hidden md:flex items-end justify-between px-[3vw] md:px-[6vw] pointer-events-none"
           style={{ bottom: '-8vh' }}
         >
           {/* Left Column */}
