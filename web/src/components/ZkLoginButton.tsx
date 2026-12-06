@@ -92,10 +92,10 @@ export const ZkLoginButton: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <button
           onClick={login}
-          className="group flex items-center gap-2.5 bg-white text-black font-semibold px-4 py-2 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all text-xs md:text-sm cursor-pointer"
+          className="group flex items-center gap-2.5 bg-white text-black font-semibold px-4 py-2.5 min-h-11 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all text-xs md:text-sm cursor-pointer"
         >
           <svg width="16" height="16" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -108,7 +108,7 @@ export const ZkLoginButton: React.FC = () => {
 
         <button
           onClick={loginDemo}
-          className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/90 border border-white/20 font-medium px-3.5 py-2 rounded-full backdrop-blur-md shadow-lg hover:scale-105 active:scale-95 transition-all text-xs cursor-pointer"
+          className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/90 border border-white/20 font-medium px-3.5 py-2.5 min-h-11 rounded-full backdrop-blur-md shadow-lg hover:scale-105 active:scale-95 transition-all text-xs cursor-pointer"
         >
           <Zap className="w-3.5 h-3.5 text-yellow-400" />
           <span>Try a practice wallet</span>

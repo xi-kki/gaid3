@@ -267,40 +267,44 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
       {/* Centered Modern Studio Window */}
       <div className="relative h-[90vh] w-full max-w-4xl bg-[#111114] border border-[#EC612C]/40 rounded-2xl md:rounded-3xl flex flex-col shadow-[0_0_60px_rgba(236,97,44,0.3)] overflow-hidden">
         {/* Top Header */}
-        <header className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#141418] sticky top-0 z-20">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#EC612C] to-[#ff7d45] flex items-center justify-center font-black text-white text-sm shadow-[0_0_15px_rgba(236,97,44,0.5)]">
+        <header className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3 sm:py-4 border-b border-white/10 bg-[#141418] sticky top-0 z-20">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 shrink-0 rounded-2xl bg-gradient-to-tr from-[#EC612C] to-[#ff7d45] flex items-center justify-center font-black text-white text-sm shadow-[0_0_15px_rgba(236,97,44,0.5)]">
               G3
             </div>
-            <div>
+            <span className="sm:hidden font-bold text-white font-poppins">Gaid3</span>
+            <div className="hidden sm:block min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-bold text-white text-sm md:text-base font-poppins">Gaid3, your crypto guide</h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono border border-emerald-500/30 flex items-center gap-1">
+                <h2 className="font-bold text-white text-sm md:text-base font-poppins truncate">Gaid3, your crypto guide</h2>
+                <span className="hidden sm:flex text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono border border-emerald-500/30 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   <span>{'Online'}</span>
                 </span>
               </div>
-              <p className="text-[11px] text-white/50">Plain answers. Nothing happens without you.</p>
+              <p className="hidden sm:block text-[11px] text-white/50">Plain answers. Nothing happens without you.</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:gap-3">
-            <ZkLoginButton />
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
+            <div className="hidden sm:block"><ZkLoginButton /></div>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+              className="w-11 h-11 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </header>
+        {tab !== 'chat' && (
+          <div className="sm:hidden px-3 py-2 border-b border-white/10 bg-[#141418]"><ZkLoginButton /></div>
+        )}
 
         {/* Tab Navigation */}
-        <div className="flex items-center border-b border-white/10 px-4 bg-black/40 text-xs">
+        <div role="tablist" className="flex items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/10 px-2 sm:px-4 bg-black/40 text-xs">
           <button
             onClick={() => setTab('chat')}
-            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+            role="tab" className={`min-h-11 py-3 px-3 sm:px-4 shrink-0 whitespace-nowrap font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'chat'
                 ? 'border-[#EC612C] text-white'
                 : 'border-transparent text-white/50 hover:text-white/80'
@@ -311,7 +315,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
           </button>
           <button
             onClick={() => setTab('play')}
-            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+            role="tab" className={`min-h-11 py-3 px-3 sm:px-4 shrink-0 whitespace-nowrap font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'play'
                 ? 'border-[#EC612C] text-white'
                 : 'border-transparent text-white/50 hover:text-white/80'
@@ -322,7 +326,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
           </button>
           <button
             onClick={() => setTab('studio')}
-            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+            role="tab" className={`min-h-11 py-3 px-3 sm:px-4 shrink-0 whitespace-nowrap font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'studio'
                 ? 'border-[#EC612C] text-white'
                 : 'border-transparent text-white/50 hover:text-white/80'
@@ -333,7 +337,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
           </button>
           <button
             onClick={() => setTab('safety')}
-            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+            role="tab" className={`min-h-11 py-3 px-3 sm:px-4 shrink-0 whitespace-nowrap font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'safety'
                 ? 'border-[#EC612C] text-white'
                 : 'border-transparent text-white/50 hover:text-white/80'
@@ -344,7 +348,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
           </button>
           <button
             onClick={() => setTab('customize')}
-            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+            role="tab" className={`min-h-11 py-3 px-3 sm:px-4 shrink-0 whitespace-nowrap font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'customize'
                 ? 'border-[#EC612C] text-white'
                 : 'border-transparent text-white/50 hover:text-white/80'
@@ -486,7 +490,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                     value={sandboxInput}
                     onChange={(e) => setSandboxInput(e.target.value)}
                     placeholder='For example: "This site wants unlimited access to my coins"'
-                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#EC612C]"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-base md:text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#EC612C]"
                   />
                   <div className="flex justify-end">
                     <button
@@ -584,14 +588,15 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 placeholder="Ask anything, like: what is a wallet?"
-                className="flex-1 bg-white/[0.06] border border-white/15 rounded-2xl px-4 py-3 text-xs md:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#EC612C] transition-colors shadow-inner"
+                className="flex-1 min-w-0 bg-white/[0.06] border border-white/15 rounded-2xl px-4 py-3 min-h-11 text-base md:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#EC612C] transition-colors shadow-inner"
                 disabled={isLoading}
-                autoFocus
+                enterKeyHint="send"
+                autoFocus={typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches}
               />
               <button
                 type="submit"
                 disabled={isLoading || !inputMessage.trim()}
-                className="bg-[#EC612C] hover:bg-[#ff763b] text-white px-5 py-3 rounded-2xl text-xs md:text-sm font-bold active:scale-95 transition-all disabled:opacity-40 flex items-center gap-2 shadow-[0_4px_15px_rgba(236,97,44,0.4)] cursor-pointer"
+                className="bg-[#EC612C] hover:bg-[#ff763b] text-white px-5 py-3 min-h-11 rounded-2xl text-sm font-bold active:scale-95 transition-all disabled:opacity-40 flex items-center gap-2 shadow-[0_4px_15px_rgba(236,97,44,0.4)] cursor-pointer"
               >
                 {isLoading ? (
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
