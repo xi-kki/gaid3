@@ -3,9 +3,9 @@ type VercelRequest = { method?: string; body?: unknown; headers: Record<string, 
 type VercelResponse = { status: (n: number) => VercelResponse; json: (o: unknown) => VercelResponse; setHeader: (k: string, v: string) => void; end: () => void; };
 
 import { scanSecurity } from './safety.js';
-import { sanitizeSettings, personaPrompt } from './persona.js';
-import { askGroq } from './llm.js';
-import { answerBasics } from './basics.js';
+import { sanitizeSettings, personaPrompt } from '../lib/persona.js';
+import { askGroq } from '../lib/llm.js';
+import { answerBasics } from '../lib/basics.js';
 
 // Server-only API Keys (read dynamically inside handler to avoid ESM import hoisting issues)
 

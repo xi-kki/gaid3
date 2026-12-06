@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerBasics, BASICS } from '../api/basics.ts';
+import { answerBasics, BASICS } from '../lib/basics.ts';
 
 test('common beginner questions get a real answer', () => {
   for (const [q, word] of [

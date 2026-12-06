@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { askGroq } from '../api/llm.ts';
+import { askGroq } from '../lib/llm.ts';
 
 const ok = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
 const status = (n: number) => new Response('{}', { status: n });

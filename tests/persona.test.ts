@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_SETTINGS, PERSONAS, sanitizeSettings, personaPrompt } from '../api/persona.ts';
+import { DEFAULT_SETTINGS, PERSONAS, sanitizeSettings, personaPrompt } from '../lib/persona.ts';
 
 test('missing or junk settings fall back to defaults', () => {
   assert.deepEqual(sanitizeSettings(undefined), DEFAULT_SETTINGS);
