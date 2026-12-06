@@ -44,7 +44,7 @@ export const ZkLoginButton: React.FC = () => {
         <span className="text-xs font-mono text-white/95">{short}</span>
         <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#90EE90]/20 text-[#90EE90] font-semibold tracking-wide border border-[#90EE90]/30">
           <CheckCircle2 className="w-3 h-3" />
-          <span>{state.isDemo ? 'Testnet Wallet' : 'zkLogin Active'}</span>
+          <span>{state.isDemo ? 'Practice wallet' : 'Signed in'}</span>
         </span>
         <span className="text-xs font-mono text-white/80" title="Sui testnet balance">
           {balance == null ? '…' : `${balance.toFixed(2)} SUI`}
@@ -103,7 +103,7 @@ export const ZkLoginButton: React.FC = () => {
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
           </svg>
-          <span>Google zkLogin</span>
+          <span>Sign in with Google</span>
         </button>
 
         <button
@@ -111,7 +111,7 @@ export const ZkLoginButton: React.FC = () => {
           className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/90 border border-white/20 font-medium px-3.5 py-2 rounded-full backdrop-blur-md shadow-lg hover:scale-105 active:scale-95 transition-all text-xs cursor-pointer"
         >
           <Zap className="w-3.5 h-3.5 text-yellow-400" />
-          <span>1-Click Testnet</span>
+          <span>Try a practice wallet</span>
         </button>
       </div>
 

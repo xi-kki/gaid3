@@ -48,7 +48,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'gaid3',
-      text: "Hi there! I'm Gaid3 — your calm, patient Web3 guide powered by Walrus Protocol decentralized memory. We will take everything at your pace with zero fear and verified safety. What would you like to explore or check today?",
+      text: "Hi, I'm Gaid3. I help you use crypto without the fear. I remember what you tell me, I check risky steps before you take them, and we go at your pace. What do you want to try first?",
       timestamp: 'Just now',
     },
   ]);
@@ -179,7 +179,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
         ...prev,
         {
           sender: 'gaid3',
-          text: "I'm here with you — recorded in Walrus memory. Let's take it step by step. What would you like to explore next?",
+          text: "I could not get an answer just now. Check your connection and send it again. Nothing was lost.",
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -237,19 +237,19 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
 
   const QUICK_PROMPTS = [
     {
-      title: 'How do I safely set up my first Sui wallet?',
+      title: 'How do I set up my first wallet safely?',
       icon: Zap,
     },
     {
-      title: 'What is Walrus Protocol decentralized memory?',
+      title: 'What does Gaid3 remember about me?',
       icon: Database,
     },
     {
-      title: 'What is zkLogin and why is it safer than seed phrases?',
+      title: 'Can I use crypto without 12 secret words?',
       icon: Lock,
     },
     {
-      title: 'Scan a contract or airdrop link for scams',
+      title: 'Is this link or free airdrop a scam?',
       icon: ShieldAlert,
     },
   ];
@@ -272,13 +272,13 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-bold text-white text-sm md:text-base font-poppins">Gaid3 Sovereign AI Studio</h2>
+                <h2 className="font-bold text-white text-sm md:text-base font-poppins">Gaid3, your crypto guide</h2>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono border border-emerald-500/30 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>{health?.primaryModel || 'Sui & Walrus Online'}</span>
+                  <span>{'Online'}</span>
                 </span>
               </div>
-              <p className="text-[11px] text-white/50">Walrus Decentralized Memory · Non-Custodial Zero-Fear Guide</p>
+              <p className="text-[11px] text-white/50">Plain answers. Nothing happens without you.</p>
             </div>
           </div>
 
@@ -305,7 +305,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             }`}
           >
             <MessageSquare className="w-4 h-4 text-[#EC612C]" />
-            <span>Guide Chat</span>
+            <span>Ask</span>
           </button>
           <button
             onClick={() => setTab('studio')}
@@ -316,7 +316,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             }`}
           >
             <BookOpen className="w-4 h-4 text-[#EC612C]" />
-            <span>NotebookLM Studio</span>
+            <span>Learn</span>
           </button>
           <button
             onClick={() => setTab('safety')}
@@ -327,7 +327,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             }`}
           >
             <ShieldCheck className="w-4 h-4 text-[#EC612C]" />
-            <span>Safety Sandbox & Vault</span>
+            <span>Safety check</span>
           </button>
           <button
             onClick={() => setTab('customize')}
@@ -338,7 +338,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             }`}
           >
             <SlidersHorizontal className="w-4 h-4 text-[#EC612C]" />
-            <span>Customize</span>
+            <span>Make it yours</span>
           </button>
         </div>
 
@@ -439,7 +439,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
                 <h4 className="font-semibold text-white text-xs uppercase tracking-wider flex items-center gap-2">
                   <Lock className="w-3.5 h-3.5 text-[#EC612C]" />
-                  <span>Active Sovereign Session</span>
+                  <span>Your wallet</span>
                 </h4>
                 <ZkLoginButton />
               </div>
@@ -449,12 +449,12 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                 <div className="flex justify-between items-center">
                   <h4 className="font-semibold text-white text-xs uppercase tracking-wider flex items-center gap-2">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#EC612C]" />
-                    <span>Pre-Flight Safety Sandbox</span>
+                    <span>Check before you click</span>
                   </h4>
-                  <span className="text-[10px] text-white/40 font-mono">Zero Leakage Guarantee</span>
+                  <span className="text-[10px] text-white/40 font-mono">Private</span>
                 </div>
                 <p className="text-white/60 text-[11px] leading-relaxed">
-                  Test raw transaction prompts, dApp allowance requests, or contracts before signing on Sui.
+                  Paste a message, link or request here. Gaid3 tells you if it looks risky before you act.
                 </p>
 
                 <form onSubmit={handleRunSandbox} className="space-y-2">
@@ -462,7 +462,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                     rows={2}
                     value={sandboxInput}
                     onChange={(e) => setSandboxInput(e.target.value)}
-                    placeholder='e.g., "Smart contract requesting unlimited approval on Cetus DEX" or paste transaction text...'
+                    placeholder='For example: "This site wants unlimited access to my coins"'
                     className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#EC612C]"
                   />
                   <div className="flex justify-end">
@@ -515,7 +515,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                 <div className="flex justify-between items-center">
                   <h4 className="font-semibold text-white text-xs uppercase tracking-wider flex items-center gap-2">
                     <Database className="w-3.5 h-3.5 text-[#EC612C]" />
-                    <span>Walrus Protocol Decentralized Memory</span>
+                    <span>What Gaid3 remembers about you</span>
                   </h4>
                   <button
                     onClick={handleSyncWalrus}
@@ -523,7 +523,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                     className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] text-white/90 border border-white/15 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
-                    <span>{isSyncing ? 'Certifying…' : 'Sync to Walrus'}</span>
+                    <span>{isSyncing ? 'Saving…' : 'Save my progress'}</span>
                   </button>
                 </div>
 
@@ -560,7 +560,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                placeholder="Ask anything about Web3, Sui testnet, wallets, or safety..."
+                placeholder="Ask anything, like: what is a wallet?"
                 className="flex-1 bg-white/[0.06] border border-white/15 rounded-2xl px-4 py-3 text-xs md:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#EC612C] transition-colors shadow-inner"
                 disabled={isLoading}
                 autoFocus
@@ -582,7 +582,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             </div>
             <p className="text-[10px] text-white/40 text-center mt-2 font-mono flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 inline" />
-              <span>Non-Custodial: Gaid3 will never ask for your seed phrase or private key.</span>
+              <span>Gaid3 will never ask for your recovery words or private key.</span>
             </p>
           </form>
         )}

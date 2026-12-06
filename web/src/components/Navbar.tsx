@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTab }) => {
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-white tracking-wide text-sm leading-none font-poppins">GAID3</span>
-            <span className="text-[10px] text-white/50 tracking-wider uppercase font-mono">Walrus Sovereign AI</span>
+            <span className="text-[10px] text-white/50 tracking-wider uppercase font-mono">Your crypto guide</span>
           </div>
         </div>
 
@@ -34,21 +34,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTab }) => {
             className="px-3.5 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
           >
             <span>💬</span>
-            <span>Guide Chat</span>
+            <span>Ask</span>
           </button>
           <button
             onClick={() => onOpenTab('studio')}
             className="px-3.5 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
           >
             <span>📚</span>
-            <span>Notebook Studio</span>
+            <span>Learn</span>
           </button>
           <button
             onClick={() => onOpenTab('safety')}
             className="px-3.5 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
           >
             <span>🛡️</span>
-            <span>Safety Sandbox</span>
+            <span>Is this safe?</span>
           </button>
         </div>
 
