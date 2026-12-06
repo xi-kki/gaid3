@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { NotebookLMStudio } from './studio/NotebookLMStudio';
 import { ZkLoginButton } from './ZkLoginButton';
+import { SettingsPanel } from './SettingsPanel';
+import { useSettings, TEXT_SIZES } from '../hooks/useSettings';
 import {
   MessageSquare,
   BookOpen,
@@ -16,6 +18,7 @@ import {
   RefreshCw,
   Zap,
   Lock,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 export interface Message {
@@ -36,7 +39,8 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
   onClose,
   activeTab: propTab = 'chat',
 }) => {
-  const [tab, setTab] = useState<'chat' | 'studio' | 'safety'>(propTab);
+  const [tab, setTab] = useState<'chat' | 'studio' | 'safety' | 'customize'>(propTab);
+  const { settings, update: updateSetting, reset: resetSettings } = useSettings();
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [health, setHealth] = useState<{ aiConfigured: boolean; primaryModel?: string } | null>(null);
@@ -120,7 +124,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userText, context: contextSummary, history }),
+        body: JSON.stringify({ message: userText, context: contextSummary, history, settings }),
       });
 
       if (!res.ok) {
@@ -131,7 +135,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
       const data = (await res.json()) as { reply: string; safetyNotice?: boolean };
       return data;
     },
-    [facts, messages]
+    [facts, messages, settings]
   );
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -324,10 +328,21 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             <ShieldCheck className="w-4 h-4 text-[#EC612C]" />
             <span>Safety Sandbox & Vault</span>
           </button>
+          <button
+            onClick={() => setTab('customize')}
+            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              tab === 'customize'
+                ? 'border-[#EC612C] text-white'
+                : 'border-transparent text-white/50 hover:text-white/80'
+            }`}
+          >
+            <SlidersHorizontal className="w-4 h-4 text-[#EC612C]" />
+            <span>Customize</span>
+          </button>
         </div>
 
         {/* Tab Body */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-5 space-y-4">
+        <main className="flex-1 overflow-y-auto p-4 md:p-5 space-y-4" style={{ zoom: TEXT_SIZES.find((t) => t.id === settings.textSize)?.zoom ?? 1 }}>
           {/* TAB 1: GUIDE CHAT */}
           {tab === 'chat' && (
             <div className="space-y-4">
@@ -409,10 +424,12 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
               walrusChecklists={[]}
               walrusMistakes={[]}
               walrusBlobId={walrusBlobId}
-              experienceLevel="beginner"
+              experienceLevel={settings.level === 'newcomer' ? 'beginner' : settings.level}
               riskTolerance="very_low"
             />
           )}
+
+          {tab === 'customize' && <SettingsPanel settings={settings} update={updateSetting} reset={resetSettings} />}
 
           {/* TAB 3: SAFETY SANDBOX & WALRUS VAULT */}
           {tab === 'safety' && (
