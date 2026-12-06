@@ -6,6 +6,23 @@ export interface SafetyCheckResult {
   safeNextStep: string;
 }
 
+// Same rules as api/safety.ts (that file is deployed on its own, so the helper is repeated here).
+const PROSE_WORDS = new Set((
+  'the and are was were you your how what why please explain while between using with that this have has not but from when ' +
+  'where who which would could should will they them their there these those into then than been being does did its'
+).split(' '));
+
+function looksLikeRecoveryPhrase(text: string): boolean {
+  let run = 0;
+  for (const word of text.split(/[\s,;]+/)) {
+    run = /^[a-z]{3,8}$/.test(word) && !PROSE_WORDS.has(word) ? run + 1 : 0;
+    if (run >= 12) return true;
+  }
+  return false;
+}
+
+const SHARING_SECRET = /\b(?:my|our)\s+(?:seed phrase|secret recovery phrase|private key|mnemonic(?: phrase)?|recovery (?:phrase|words))\s*(?:is|are|:)|\bhere\s+(?:is|are)\s+my\s+(?:seed|secret|private|mnemonic|recovery)|\b(?:paste|pasted|pasting|sending|sent)\s+my\s+(?:seed|secret|private|mnemonic|recovery)/;
+
 export class SafetyGuardian {
   /**
    * Scans text or transaction input for dangerous patterns
@@ -17,16 +34,10 @@ export class SafetyGuardian {
     let riskScore = 10;
     let isIrreversible = false;
 
-    // 1. Seed Phrase / Private Key Leakage Detection
-    const seedWords = text.match(/\b([a-z]{3,12}\s+){11,23}[a-z]{3,12}\b/i);
-    const privateKeyPattern = /0x[a-fA-F0-9]{64}|[1-9A-HJ-NP-Za-km-z]{44,88}/;
-    if (
-      seedWords ||
-      privateKeyPattern.test(actionDescription) ||
-      text.includes('seed phrase') ||
-      text.includes('private key') ||
-      text.includes('secret recovery phrase')
-    ) {
+    // 1. Leak detection looks at what was pasted, not at what the question is about.
+    const seedWords = looksLikeRecoveryPhrase(text);
+    const privateKeyPattern = /\b0x[a-f0-9]{64}\b|[1-9A-HJ-NP-Za-km-z]{44,88}/i;
+    if (seedWords || privateKeyPattern.test(actionDescription) || SHARING_SECRET.test(text)) {
       riskScore = 100;
       isIrreversible = true;
       warnings.push('CRITICAL RISK: Potential Private Key or Seed Phrase detected.');
