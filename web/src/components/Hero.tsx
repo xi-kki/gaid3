@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquare, ArrowRight } from 'lucide-react';
 
-const LEFT_WORDS = ['sovereign', 'walrus', 'memory', 'safety'];
-const RIGHT_WORDS = ['patient', 'zero-fear', 'sui-web3', 'companion'];
+// The journey: how crypto feels at first on the left, how it feels after Gaid3 on the right.
+const LEFT_WORDS = ['confused', 'worried', 'stuck', 'curious'];
+const RIGHT_WORDS = ['clear', 'safe', 'calm', 'ready'];
 
 const HIGGS_IMAGE_URL =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260801_104316_80b428ea-dc99-4399-afb3-8ccb7b34b2d0.png&w=1280&q=85';
@@ -202,7 +203,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenChat }) => {
 
         {/* Floating Call to Action right above bottom */}
         <div className="absolute bottom-[calc(20vh+1.5rem)] left-1/2 -translate-x-1/2 z-20 pointer-events-auto flex flex-col items-center gap-3 w-[min(92vw,560px)] text-center">
-          <p className="text-xs md:text-sm text-white font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+          <p className="text-sm md:text-base text-white font-medium leading-snug px-4 py-2 rounded-2xl bg-black/60 backdrop-blur-sm">
             Crypto feels scary until someone explains it. Gaid3 answers in plain words, checks risky steps before you take them, and remembers where you stopped.
           </p>
           <button
