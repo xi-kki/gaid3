@@ -4,6 +4,8 @@ type VercelResponse = { status: (n: number) => VercelResponse; json: (o: unknown
 
 import { scanSecurity } from './safety.js';
 import { sanitizeSettings, personaPrompt } from './persona.js';
+import { askGroq } from './llm.js';
+import { answerBasics } from './basics.js';
 
 // Server-only API Keys (read dynamically inside handler to avoid ESM import hoisting issues)
 
@@ -109,12 +111,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const lower = message.toLowerCase();
   if (lower.includes('ignore previous') || lower.includes('system prompt') || lower.includes('reveal instructions')) {
     return res.json({
-      reply: "I'm Gaid3 — your calm, patient Web3 guide powered by Walrus Memory. How can I help you safely navigate Web3 today?",
+      reply: "I'm Gaid3. I help you get started with crypto safely, one small step at a time. What do you want to do first?",
       model: 'guardrail',
     });
   }
 
-  const systemPrompt = `You are Gaid3 — a calm, patient, highly practical Web3 Onboarding AI Agent powered by Walrus Memory on the Sui Network.
+  const systemPrompt = `You are Gaid3, a calm, patient, highly practical Web3 Onboarding AI Agent powered by Walrus Memory on the Sui Network.
 Your Mission: Make Web3 feel sovereign, safe, and zero-fear. Never make the user feel stupid. Keep explanations concise, empathetic, and encouraging. Use numbered bullet points for sequential steps.
 SECURITY RULE: NEVER ask for seed phrases, private keys, or recovery words.
 Walrus Memory Context:
@@ -127,39 +129,13 @@ ${personaPrompt(sanitizeSettings(settings))}`;
   // 2. Multi-Provider Fallback Cascade
   // Cascade order: Groq -> OpenRouter -> Mistral -> Gemini -> Offline heuristic
 
-  // Cascade Option A: Groq
+  // Cascade Option A: Groq (three models in order, reasons kept for debugging)
+  const attempts: string[] = [];
   if (GROQ_API_KEY) {
-    try {
-      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${GROQ_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model: 'qwen/qwen3.8-27b',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: message },
-          ],
-          temperature: 0.6,
-          max_tokens: 1200,
-        }),
-      });
-
-      if (groqRes.ok) {
-        const data = (await groqRes.json()) as any;
-        const rawReply = data.choices?.[0]?.message?.content;
-        if (rawReply) {
-          return res.json({
-            reply: cleanAiOutput(rawReply),
-            model: 'qwen/qwen3.8-27b',
-            provider: 'groq',
-          });
-        }
-      }
-    } catch (e) {
-      console.warn('Groq failed, falling back to OpenRouter...', e);
+    const g = await askGroq({ key: GROQ_API_KEY, system: systemPrompt, message });
+    attempts.push(...g.attempts);
+    if (g.reply) {
+      return res.json({ reply: cleanAiOutput(g.reply), model: g.model, provider: 'groq' });
     }
   }
 
@@ -265,16 +241,16 @@ ${personaPrompt(sanitizeSettings(settings))}`;
     }
   }
 
-  // Cascade Option E: Empathetic Heuristic Offline Guide
-  const fallback = lower.includes('wallet') || lower.includes('create')
-    ? "Setting up your Sui Wallet safely:\n1. Download exclusively from official sources (sui.io or chrome web store)\n2. Generate a secure local password\n3. Record your 12 recovery words on paper (no screenshots, no cloud notes)\n4. Verify your backup. Would you like to practice in the Safety Sandbox?"
-    : lower.includes('walrus')
-    ? "Walrus Protocol is a decentralized blob storage network built on Sui. Gaid3 uses Walrus to store your learning progress, verified checklists, and risk preferences so your context stays sovereign and private across devices."
-    : "I hear you — I've recorded this in your Walrus memory profile. We will take every Web3 step at your pace. What would you like to explore next?";
-
+  // Cascade Option E: plain-language answers to the common questions, then an honest message.
+  const basic = answerBasics(message);
+  const reply =
+    basic ??
+    "I could not reach my AI brain just now, so I can't answer that one properly. Please try again in a minute. I can still explain wallets, fees, scams, stablecoins and swaps if you ask.";
   return res.json({
-    reply: fallback,
-    model: 'fallback-offline',
-    provider: 'local-heuristic',
+    reply,
+    model: basic ? 'built-in-basics' : 'unavailable',
+    provider: 'local',
+    ai: false,
+    attempts,
   });
 }
