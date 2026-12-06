@@ -40,3 +40,9 @@
 - [x] Create repository on GitHub (`https://github.com/xi-kki/gaid3`)
 - [x] Authenticate and push `main` branch to GitHub
 - [x] Verify complete project build (`npm run build`, `npm run web:build`)
+
+## Known blockers (2026-12-06)
+- [ ] Google sign-in: the old OAuth client was deleted. Create a new Web client and set `VITE_GOOGLE_CLIENT_ID` on Vercel (see `docs/zklogin-setup.md`).
+- [x] Safety Guardian flagged plain questions such as "What is a seed phrase?" as a leaked secret. Fixed, with tests in `tests/`.
+- [ ] Walrus memory: confirm the testnet publisher and aggregator answer from the Vercel region.
+- [ ] Add a test for the chat endpoint's provider fallback order.
