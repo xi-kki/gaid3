@@ -421,6 +421,14 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
                       );
                     })}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setTab('play')}
+                    className="w-full text-left text-xs p-3 rounded-2xl border border-dashed border-[#EC612C]/50 text-white/90 hover:bg-[#EC612C]/10 transition-all cursor-pointer flex items-center justify-between gap-2"
+                  >
+                    <span>Prefer to learn by doing? Play a 3 minute game and spot the scam.</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#EC612C] shrink-0" />
+                  </button>
                 </div>
               )}
               <div ref={chatBottomRef} />
