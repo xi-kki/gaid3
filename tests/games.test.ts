@@ -78,3 +78,15 @@ test('every shipped game is well formed and written in plain words', () => {
     }
   }
 });
+
+test('a retry never changes the streak or the best streak', () => {
+  let r = start(g);
+  r = next(pick(r, 0));   // right, streak 1
+  r = next(pick(r, 0));   // wrong, streak 0
+  r = next(pick(r, 2));   // right, streak 1
+  const before = { streak: r.streak, best: r.bestStreak };
+  r = pick(r, 1);         // correct retry
+  assert.equal(r.streak, before.streak);
+  assert.equal(r.bestStreak, before.best);
+  assert.equal(summary(next(r)).bestStreak, 1);
+});

@@ -6,9 +6,9 @@ import { Gaid3ChatDrawer } from './components/Gaid3ChatDrawer';
 
 export const App: React.FC = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'chat' | 'studio' | 'safety'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'studio' | 'safety' | 'play'>('chat');
 
-  const handleOpenTab = (tab: 'chat' | 'studio' | 'safety') => {
+  const handleOpenTab = (tab: 'chat' | 'studio' | 'safety' | 'play') => {
     setActiveTab(tab);
     setIsChatOpen(true);
   };

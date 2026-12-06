@@ -2,7 +2,7 @@ import React from 'react';
 import { useZkLogin } from '../hooks/useZkLogin';
 
 interface NavbarProps {
-  onOpenTab: (tab: 'chat' | 'studio' | 'safety') => void;
+  onOpenTab: (tab: 'chat' | 'studio' | 'safety' | 'play') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenTab }) => {
@@ -35,6 +35,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTab }) => {
           >
             <span>💬</span>
             <span>Ask</span>
+          </button>
+          <button
+            onClick={() => onOpenTab('play')}
+            className="px-3.5 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
+          >
+            <span>🎮</span>
+            <span>Play</span>
           </button>
           <button
             onClick={() => onOpenTab('studio')}

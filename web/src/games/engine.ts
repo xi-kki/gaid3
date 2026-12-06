@@ -31,7 +31,8 @@ export const current = (r: Run) => r.game.rounds[r.queue[r.at]];
 export function pick(r: Run, choice: number): Run {
   if (r.phase !== 'asking') return r;
   const right = choice === current(r).answer;
-  const streak = right ? r.streak + 1 : 0;
+  // Second tries are practice: they never move the streak.
+  const streak = r.retrying ? r.streak : right ? r.streak + 1 : 0;
   return {
     ...r, picked: choice, phase: 'feedback', streak, bestStreak: Math.max(r.bestStreak, streak),
     score: r.score + (right && !r.retrying ? 1 : 0),

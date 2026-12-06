@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { NotebookLMStudio } from './studio/NotebookLMStudio';
 import { ZkLoginButton } from './ZkLoginButton';
 import { SettingsPanel } from './SettingsPanel';
+import { GamesPanel } from './GamesPanel';
 import { useSettings, TEXT_SIZES } from '../hooks/useSettings';
 import {
   MessageSquare,
@@ -19,6 +20,7 @@ import {
   Zap,
   Lock,
   SlidersHorizontal,
+  Gamepad2,
 } from 'lucide-react';
 
 export interface Message {
@@ -31,7 +33,7 @@ export interface Message {
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  activeTab?: 'chat' | 'studio' | 'safety';
+  activeTab?: 'chat' | 'studio' | 'safety' | 'play';
 }
 
 export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
@@ -39,7 +41,7 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
   onClose,
   activeTab: propTab = 'chat',
 }) => {
-  const [tab, setTab] = useState<'chat' | 'studio' | 'safety' | 'customize'>(propTab);
+  const [tab, setTab] = useState<'chat' | 'studio' | 'safety' | 'customize' | 'play'>(propTab);
   const { settings, update: updateSetting, reset: resetSettings } = useSettings();
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -308,6 +310,17 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
             <span>Ask</span>
           </button>
           <button
+            onClick={() => setTab('play')}
+            className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              tab === 'play'
+                ? 'border-[#EC612C] text-white'
+                : 'border-transparent text-white/50 hover:text-white/80'
+            }`}
+          >
+            <Gamepad2 className="w-4 h-4 text-[#EC612C]" />
+            <span>Play</span>
+          </button>
+          <button
             onClick={() => setTab('studio')}
             className={`py-3 px-4 font-medium border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
               tab === 'studio'
@@ -429,6 +442,8 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
               riskTolerance="very_low"
             />
           )}
+
+          {tab === 'play' && <GamesPanel />}
 
           {tab === 'customize' && <SettingsPanel settings={settings} update={updateSetting} reset={resetSettings} />}
 
