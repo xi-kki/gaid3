@@ -3,6 +3,7 @@ type VercelRequest = { method?: string; body?: unknown; headers: Record<string, 
 type VercelResponse = { status: (n: number) => VercelResponse; json: (o: unknown) => VercelResponse; setHeader: (k: string, v: string) => void; end: () => void; };
 
 import { scanSecurity } from './safety.js';
+import { sanitizeSettings, personaPrompt } from './persona.js';
 
 // Server-only API Keys (read dynamically inside handler to avoid ESM import hoisting issues)
 
@@ -79,7 +80,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
-  const { message, context, history } = (parsedBody || {}) as {
+  const { message, context, history, settings } = (parsedBody || {}) as {
+    settings?: unknown;
     message?: string;
     context?: string;
     history?: Array<{ role: string; content: string }>;
@@ -118,7 +120,9 @@ SECURITY RULE: NEVER ask for seed phrases, private keys, or recovery words.
 Walrus Memory Context:
 ${context || 'First session: welcoming new Web3 explorer.'}
 Conversation History:
-${(history || []).slice(-6).map((m: any) => `${m.role}: ${m.content}`).join('\n')}`;
+${(history || []).slice(-6).map((m: any) => `${m.role}: ${m.content}`).join('\n')}
+
+${personaPrompt(sanitizeSettings(settings))}`;
 
   // 2. Multi-Provider Fallback Cascade
   // Cascade order: Groq -> OpenRouter -> Mistral -> Gemini -> Offline heuristic
