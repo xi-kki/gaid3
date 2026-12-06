@@ -40,3 +40,12 @@ test('settings can never switch off safety rules', () => {
 test('every persona has a label and a style', () => {
   for (const [k, v] of Object.entries(PERSONAS)) assert.ok(v.label && v.style, k);
 });
+
+test('every prompt asks for plain, human writing without dashes', () => {
+  for (const persona of Object.keys(PERSONAS)) {
+    const p = personaPrompt(sanitizeSettings({ persona }));
+    assert.match(p, /plain words/i);
+    assert.match(p, /em dash/i);
+    assert.match(p, /answer the question/i);
+  }
+});

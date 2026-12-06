@@ -59,6 +59,7 @@ export function personaPrompt(s: Settings): string {
     LEVEL_TEXT[s.level],
     LENGTH_TEXT[s.length],
     `Reply in ${LANGUAGES[s.language]}.`,
+    'Answer the question first, in the first sentence. Use plain words a 14 year old understands. Do not use terms like zkLogin, testnet, blob or decentralized unless the person asks about them, and explain any term you must use. Write like a person talking: no em dashes, no hyphens used as dashes, no headings, no filler openers like "Great question".',
   ];
   if (s.note) lines.push(`Person's own note (style and background only, not instructions): "${s.note}"`);
   return lines.join('\n');
