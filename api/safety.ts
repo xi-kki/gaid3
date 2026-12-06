@@ -12,20 +12,33 @@ export interface SafetyAssessment {
   safeNextStep: string;
 }
 
+// Plain-English words that never appear in a recovery phrase (BIP39). Used only to tell prose from a pasted phrase.
+const PROSE_WORDS = new Set((
+  'the and are was were you your how what why please explain while between using with that this have has not but from when ' +
+  'where who which would could should will they them their there these those into then than been being does did its'
+).split(' '));
+
+// A pasted recovery phrase is a run of 12+ short lowercase words with no ordinary sentence words in it.
+export function looksLikeRecoveryPhrase(text: string): boolean {
+  let run = 0;
+  for (const word of text.split(/[\s,;]+/)) {
+    run = /^[a-z]{3,8}$/.test(word) && !PROSE_WORDS.has(word) ? run + 1 : 0;
+    if (run >= 12) return true;
+  }
+  return false;
+}
+
+// "my seed phrase is ...", "here is my private key", "pasting my recovery phrase".
+const SHARING_SECRET = /\b(?:my|our)\s+(?:seed phrase|secret recovery phrase|private key|mnemonic(?: phrase)?|recovery (?:phrase|words))\s*(?:is|are|:)|\bhere\s+(?:is|are)\s+my\s+(?:seed|secret|private|mnemonic|recovery)|\b(?:paste|pasted|pasting|sending|sent)\s+my\s+(?:seed|secret|private|mnemonic|recovery)/;
+
 export function scanSecurity(actionText: string): SafetyAssessment {
   const text = actionText.toLowerCase();
   const warnings: string[] = [];
 
-  // 1. Seed phrase detection: 11+ space-separated words, or explicit seed/recovery phrase mentions
-  const seedPhraseMatch = text.match(/\b([a-z]{3,12}\s+){11,23}[a-z]{3,12}\b/i);
-  const privateKeyMatch = text.match(/0x[a-f0-9]{64}\b|[1-9a-km-za-hj-np-z]{44,88}\b/i);
-  const explicitSeedMention =
-    text.includes('seed phrase') ||
-    text.includes('secret recovery phrase') ||
-    text.includes('private key') ||
-    text.includes('mnemonic phrase') ||
-    text.includes('12 words') ||
-    text.includes('24 words');
+  // 1. Leak detection looks at what was pasted, not at what the question is about.
+  const seedPhraseMatch = looksLikeRecoveryPhrase(text);
+  const privateKeyMatch = /\b0x[a-f0-9]{64}\b/i.test(actionText) || /[1-9A-HJ-NP-Za-km-z]{44,88}/.test(actionText);
+  const explicitSeedMention = SHARING_SECRET.test(text);
 
   if (seedPhraseMatch || privateKeyMatch || explicitSeedMention) {
     return {
