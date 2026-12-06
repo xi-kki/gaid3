@@ -5,6 +5,7 @@
   "main": "dist/src/agent/core.js",
   "scripts": {
     "build": "tsc",
+    "test": "node --test tests/",
     "cli": "tsx src/cli/index.ts",
     "server": "tsx src/server/api.ts",
     "web:dev": "vite web",

@@ -18,11 +18,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install Root Dependencies
         run: npm ci
+
+      - name: Run safety guardian tests
+        run: npm test
 
       - name: Compile Backend & Agent Engine (TypeScript)
         run: npm run build
