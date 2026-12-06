@@ -63,3 +63,13 @@ body {
 .animate-slide-up {
   animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* A short celebration when you earn something. Skipped for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .gaid-pop { animation: gaidPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes gaidPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+}
