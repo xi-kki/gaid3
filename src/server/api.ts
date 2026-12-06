@@ -14,9 +14,9 @@ import ingestHandler from '../../api/ingest.js';
 import zkloginHandler from '../../api/auth/zklogin.js';
 import syncHandler from '../../api/memory/sync.js';
 import memoryHandler from '../../api/memory.js';
-import flashcardsHandler from '../../api/generate/flashcards.js';
-import mindmapHandler from '../../api/generate/mindmap.js';
-import fromMemoryHandler from '../../api/generate/from-memory.js';
+import flashcardsHandler from '../../lib/generate/flashcards.js';
+import mindmapHandler from '../../lib/generate/mindmap.js';
+import fromMemoryHandler from '../../lib/generate/from-memory.js';
 import marketHandler from '../../api/market.js';
 // Gaid3Agent kept for the in-memory diagnostics endpoint (used by CLI `/memory`)
 import { Gaid3Agent } from '../agent/core.js';

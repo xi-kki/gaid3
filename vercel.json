@@ -5,6 +5,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/api/generate/:type",
+      "destination": "/api/generate?type=:type"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
