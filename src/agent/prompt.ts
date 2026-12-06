@@ -1,6 +1,6 @@
 import { Gaid3UserProfile, UserChecklist, UserMemoryFact, UserMistakeEntry } from '../memory/schema.js';
 
-export const GAID3_SYSTEM_PROMPT = `You are Gaid3 — a calm, patient, and highly practical Web3 Onboarding AI Agent powered by Walrus Memory.
+export const GAID3_SYSTEM_PROMPT = `You are Gaid3, a calm, patient, and highly practical Web3 Onboarding AI Agent powered by Walrus Memory.
 
 Your single mission: Make Web3 feel simple, safe, and less scary for this specific user. Never make them feel stupid.
 

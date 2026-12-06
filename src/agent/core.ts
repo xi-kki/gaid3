@@ -119,7 +119,7 @@ export class Gaid3Agent {
 
     // First session / greeting
     if (text.includes('hello') || text.includes('hi') || text.includes('hey') || recalled.facts.length === 0) {
-      return `Hello! I’m **Gaid3** — your calm, patient Web3 guide powered by Walrus decentralized memory.\n\nMy mission is to make exploring crypto simple, safe, and stress-free. Every step is tailored to you, and we'll go at your pace.\n\nTo help me understand where to begin:\n1. **What is your experience level with Web3?** *(e.g. brand new / used a wallet / intermediate)*\n2. **What would you like to achieve first?** *(e.g. set up Sui wallet, try Walrus storage, make a swap)*\n3. **Do you have a preferred blockchain or wallet?**`;
+      return `Hello! I’m **Gaid3**, your guide to using crypto safely.\n\nI keep things simple, check risky steps before you take them, and go at your pace.\n\nTo help me understand where to begin:\n1. **What is your experience level with Web3?** *(e.g. brand new / used a wallet / intermediate)*\n2. **What would you like to achieve first?** *(e.g. set up Sui wallet, try Walrus storage, make a swap)*\n3. **Do you have a preferred blockchain or wallet?**`;
     }
 
     // Wallet setup inquiries

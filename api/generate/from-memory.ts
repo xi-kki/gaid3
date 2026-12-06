@@ -179,7 +179,7 @@ function generateOfflineFallback(data: z.infer<typeof BodySchema>, sourceText: s
         { front: 'Should I screenshot my seed phrase?', back: 'Never. Store seed phrases on physical paper in a secure, fire/water-resistant location only.', hint: 'Paper only', tag: 'safety' },
         { front: 'What is slippage tolerance?', back: 'The maximum price change you accept between order and execution. Keep it low (0.5-1%) for stable coins.', hint: 'Price buffer', tag: 'defi' },
         { front: 'What is zkLogin?', back: 'A Sui feature that lets you log in with Google OAuth without a seed phrase, using zero-knowledge proofs.', hint: 'Seedless auth', tag: 'zklogin' },
-        { front: 'How to verify a token address?', back: 'Check the contract address on Suiscan or Etherscan — never search by ticker alone.', hint: 'Use official explorers', tag: 'safety' },
+        { front: 'How to verify a token address?', back: 'Check the contract address on Suiscan or Etherscan. Never trust a ticker alone.', hint: 'Use official explorers', tag: 'safety' },
       ];
       for (let i = 0; i < num; i++) {
         const t = templates[i % templates.length];
@@ -231,7 +231,7 @@ function generateOfflineFallback(data: z.infer<typeof BodySchema>, sourceText: s
           outline: ['What is Web3?', 'Setting up your first wallet', 'Sui and Walrus basics', 'Staying safe from scams'],
           script: [
             { speaker: 'Host', line: 'Welcome to Gaid3, your calm Web3 guide. Today we cover onboarding basics.' },
-            { speaker: 'Expert', line: 'The most important step is securing your seed phrase — write it on paper, never screenshot it.' },
+            { speaker: 'Expert', line: 'The most important step is securing your seed phrase. Write it on paper and never screenshot it.' },
             { speaker: 'Host', line: 'What about unlimited token approvals?' },
             { speaker: 'Expert', line: 'Always approve the exact amount needed. Unlimited approvals are a common attack vector.' },
           ],
@@ -259,7 +259,7 @@ function generateOfflineFallback(data: z.infer<typeof BodySchema>, sourceText: s
     case 'simplify':
       return {
         source: 'offline-fallback',
-        answer: `Based on your question: "${question || 'Explain this concept'}"\n\nIn simple terms: This is about keeping your crypto safe. Think of it like a bank vault, but instead of a bank, it's your personal responsibility. The most important rules:\n\n1. Never share your recovery phrase (12 words) with anyone — not even support\n2. Only install wallets from official websites (sui.io, not a Google ad)\n3. When swapping tokens, always check the token address on the official explorer\n4. Keep a small amount of SUI for gas fees (like car fuel — you need it to move)\n\n${walrusFacts && walrusFacts.length ? 'Your stored facts: ' + walrusFacts.slice(0,3).map(f => `[${f.category}] ${f.statement}`).join('; ') : ''}`,
+        answer: `Based on your question: "${question || 'Explain this concept'}"\n\nIn simple terms: This is about keeping your crypto safe. Think of it like a bank vault, but instead of a bank, it's your personal responsibility. The most important rules:\n\n1. Never share your recovery phrase (12 words) with anyone, including support\n2. Only install wallets from official websites (sui.io, not a Google ad)\n3. When swapping tokens, always check the token address on the official explorer\n4. Keep a small amount of SUI for gas fees (like car fuel — you need it to move)\n\n${walrusFacts && walrusFacts.length ? 'Your stored facts: ' + walrusFacts.slice(0,3).map(f => `[${f.category}] ${f.statement}`).join('; ') : ''}`,
       };
     default:
       return { source: 'offline-fallback', data: { summary: sourceText.slice(0, 300) }, raw: null };

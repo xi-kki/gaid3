@@ -27,7 +27,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!ENOKI_API_KEY) {
     // Demo fallback: return deterministic salt from token (not secure for production)
     const fallbackSalt = '0x' + Buffer.from(token.slice(0, 32)).toString('hex');
-    return res.json({ salt: fallbackSalt, source: 'demo-fallback', warning: 'ENOKI_API_KEY not configured — using demo salt. Do not use in production.' });
+    return res.json({ salt: fallbackSalt, source: 'demo-fallback', warning: 'ENOKI_API_KEY is not set, so this is a demo salt. Do not use in production.' });
   }
 
   try {
