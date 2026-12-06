@@ -112,8 +112,6 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const callAi = useCallback(
     async (userText: string): Promise<{ reply: string; safetyNotice?: boolean }> => {
       const contextSummary = facts.map((f) => `[${f.category}] ${f.statement}`).join('\n');
@@ -255,6 +253,9 @@ export const Gaid3ChatDrawer: React.FC<DrawerProps> = ({
       icon: ShieldAlert,
     },
   ];
+
+  // Keep every hook above this line: returning early before a hook breaks React's hook order.
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex items-center justify-center p-3 sm:p-5 md:p-8 animate-fadeIn">
